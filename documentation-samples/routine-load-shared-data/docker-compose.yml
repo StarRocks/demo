@@ -56,6 +56,8 @@ services:
         echo "cloud_native_storage_type = S3" >> /opt/starrocks/fe/conf/fe.conf
 
         /opt/starrocks/fe/bin/start_fe.sh --host_type FQDN
+    environment:
+      - AWS_EC2_METADATA_DISABLED=true
     ports:
       - 8030:8030
       - 9020:9020
@@ -82,6 +84,7 @@ services:
         /opt/starrocks/cn/bin/start_cn.sh
     environment:
       - HOST_TYPE=FQDN
+      - AWS_EC2_METADATA_DISABLED=true
     ports:
       - 8040:8040
     hostname: starrocks-cn
@@ -100,7 +103,7 @@ services:
 
   redpanda:
     container_name: redpanda
-    image: docker.redpanda.com/redpandadata/redpanda:v23.3.6
+    image: docker.redpanda.com/redpandadata/redpanda:v26.3.2
     command:
       - redpanda
       - start
@@ -118,7 +121,7 @@ services:
 
   console:
     container_name: redpanda-console
-    image: docker.redpanda.com/redpandadata/console:v2.4.3
+    image: docker.redpanda.com/redpandadata/console:v3.15.0
     entrypoint: /bin/sh
     command: -c 'echo "$$CONSOLE_CONFIG_FILE" > /tmp/config.yml; /app/console'
     environment:
